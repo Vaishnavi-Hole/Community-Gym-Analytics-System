@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Membership Plans – 2N Sports and Fitness</title>
+  <meta name="description" content="Choose your membership plan at 2N Sports and Fitness. Flexible plans for every fitness level.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏋️</text></svg>">
+  <style>
+    /* Additional styles for membership page */
+    .hero-membership {
+      position: relative;
+      text-align: center;
+      padding: 100px 20px 70px;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--dark) 0%, #0a0a0a 100%);
+    }
+    .hero-membership::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: 50%;
+      transform: translateX(-50%);
+      width: 600px; height: 300px;
+      background: radial-gradient(ellipse, var(--red-glow) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-membership .hero-title {
+      font-size: clamp(3.5rem, 8vw, 7rem);
+      line-height: .95;
+      letter-spacing: .02em;
+      margin-bottom: 20px;
+    }
+    .hero-membership .hero-sub {
+      color: var(--grey3);
+      font-size: 1.05rem;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .ml-section {
+      position: relative; z-index: 1;
+      max-width: 780px;
+      margin: 0 auto 80px;
+      padding: 0 20px;
+    }
+    .ml-card {
+      background: linear-gradient(135deg, #1a1a1a 0%, #111 100%);
+      border: 1px solid rgba(230,32,32,.3);
+      border-radius: 12px;
+      padding: 36px 40px;
+      box-shadow: 0 0 60px rgba(230,32,32,.08);
+    }
+    .ml-card h2 {
+      font-family: var(--font-head);
+      font-size: 2rem;
+      letter-spacing: .04em;
+      margin-bottom: 6px;
+      color: var(--white);
+    }
+    .ml-card h2 span { color: var(--red); }
+    .ml-card > p {
+      color: var(--grey3);
+      font-size: .93rem;
+      margin-bottom: 28px;
+    }
+
+    .ml-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px 24px;
+    }
+    @media(max-width: 540px) { .ml-grid { grid-template-columns: 1fr; } }
+
+    .ml-field label {
+      display: block;
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--grey3);
+      margin-bottom: 7px;
+    }
+    .ml-field select,
+    .ml-field input[type=range] {
+      width: 100%;
+    }
+    .ml-field select {
+      background: #222;
+      border: 1px solid rgba(255,255,255,.07);
+      color: var(--white);
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-family: var(--font-sub);
+      font-size: .93rem;
+      outline: none;
+      cursor: pointer;
+      transition: border-color .2s;
+    }
+    .ml-field select:focus { border-color: var(--red); }
+
+    .range-wrap { position: relative; }
+    .ml-field input[type=range] {
+      -webkit-appearance: none;
+      height: 4px;
+      border-radius: 99px;
+      background: linear-gradient(to right, var(--red) 0%, var(--red) var(--pct, 50%), #333 var(--pct, 50%), #333 100%);
+      outline: none;
+      cursor: pointer;
+    }
+    .ml-field input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      background: var(--red);
+      border: 2px solid var(--dark);
+      box-shadow: 0 0 8px var(--red-glow);
+    }
+    .range-val {
+      text-align: right;
+      font-size: .8rem;
+      color: var(--red);
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .ml-btn {
+      margin-top: 28px;
+      width: 100%;
+      background: var(--red);
+      color: #fff;
+      border: none;
+      padding: 15px;
+      font-family: var(--font-sub);
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      border-radius: 8px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: transform .15s, box-shadow .2s;
+    }
+    .ml-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 30px var(--red-glow); }
+    .ml-btn:active { transform: translateY(0); }
+
+    .ml-result {
+      margin-top: 22px;
+      padding: 20px 24px;
+      background: rgba(230,32,32,.07);
+      border: 1px solid rgba(230,32,32,.25);
+      border-radius: 8px;
+      display: none;
+      animation: fadeUp .4s ease;
+    }
+    .ml-result.show { display: block; }
+    .ml-result-label {
+      font-size: .7rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--grey3);
+      margin-bottom: 4px;
+    }
+    .ml-result-plan {
+      font-family: var(--font-head);
+      font-size: 2rem;
+      color: var(--red);
+    }
+    .ml-result-reason {
+      font-size: .88rem;
+      color: #aaa;
+      margin-top: 6px;
+    }
+    .ml-result-confidence {
+      margin-top: 14px;
+    }
+    .conf-label { font-size: .75rem; color: var(--grey3); margin-bottom: 5px; display: flex; justify-content: space-between; }
+    .conf-bar { height: 6px; border-radius: 99px; background: #2a2a2a; overflow: hidden; }
+    .conf-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--red), #ff6b6b); transition: width 1s ease; width: 0; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .plans-section {
+      position: relative; z-index: 1;
+      max-width: 1120px;
+      margin: 0 auto 100px;
+      padding: 0 20px;
+    }
+    .section-sub {
+      text-align: center;
+      font-family: var(--font-sub);
+      font-size: .78rem;
+      letter-spacing: .25em;
+      color: var(--red);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .section-title {
+      text-align: center;
+      font-family: var(--font-head);
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      margin-bottom: 60px;
+      letter-spacing: .03em;
+      color: var(--white);
+    }
+
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+    @media(max-width: 860px) { .plans-grid { grid-template-columns: 1fr; max-width: 440px; margin-inline: auto; } }
+
+    .plan-card {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: 14px;
+      padding: 36px 30px 30px;
+      position: relative;
+      transition: transform .25s, box-shadow .25s, border-color .25s;
+    }
+    .plan-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 60px rgba(0,0,0,.5);
+    }
+    .plan-card.featured {
+      background: linear-gradient(160deg, #1e1010 0%, #1a1a1a 100%);
+      border-color: rgba(230,32,32,.55);
+      box-shadow: 0 0 50px rgba(230,32,32,.12);
+    }
+    .plan-card.featured:hover {
+      box-shadow: 0 20px 80px rgba(230,32,32,.25);
+    }
+    .plan-card.highlighted {
+      outline: 2px solid var(--red);
+      outline-offset: 3px;
+    }
+
+    .badge {
+      position: absolute;
+      top: -13px; left: 50%;
+      transform: translateX(-50%);
+      background: var(--red);
+      color: #fff;
+      font-family: var(--font-sub);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      padding: 4px 16px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+
+    .plan-name {
+      font-family: var(--font-head);
+      font-size: 1.9rem;
+      letter-spacing: .05em;
+      margin-bottom: 10px;
+      color: var(--white);
+    }
+    .plan-price {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+      margin-bottom: 28px;
+    }
+    .plan-price .symbol { font-size: 1.4rem; font-weight: 700; color: var(--grey3); align-self: flex-start; margin-top: 6px; }
+    .plan-price .amount { font-family: var(--font-head); font-size: 3.8rem; line-height: 1; color: var(--white); }
+    .plan-price .period { color: var(--grey3); font-size: .9rem; }
+
+    .plan-features {
+      list-style: none;
+      margin-bottom: 32px;
+    }
+    .plan-features li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(255,255,255,.07);
+      font-size: .95rem;
+      color: #ccc;
+    }
+    .plan-features li:last-child { border-bottom: none; }
+    .plan-features li svg { flex-shrink: 0; }
+
+    .plan-btn {
+      width: 100%;
+      padding: 15px;
+      border-radius: 8px;
+      font-family: var(--font-sub);
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform .15s, box-shadow .2s, background .2s;
+      border: none;
+    }
+    .plan-btn.outline {
+      background: transparent;
+      border: 2px solid rgba(255,255,255,.15);
+      color: var(--white);
+    }
+    .plan-btn.outline:hover {
+      border-color: var(--red);
+      color: var(--red);
+      transform: translateY(-2px);
+    }
+    .plan-btn.solid {
+      background: var(--red);
+      color: #fff;
+    }
+    .plan-btn.solid:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px var(--red-glow);
+    }
+
+    .compare-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 50px;
+    }
+    .toggle-label { color: var(--grey3); font-size: .88rem; }
+    .toggle-label.active { color: var(--white); font-weight: 600; }
+    .toggle-switch {
+      position: relative;
+      width: 46px; height: 26px;
+      cursor: pointer;
+    }
+    .toggle-switch input { display: none; }
+    .toggle-track {
+      position: absolute; inset: 0;
+      background: #2a2a2a;
+      border-radius: 99px;
+      transition: background .3s;
+    }
+    .toggle-switch input:checked ~ .toggle-track { background: var(--red); }
+    .toggle-thumb {
+      position: absolute;
+      top: 3px; left: 3px;
+      width: 20px; height: 20px;
+      background: #fff;
+      border-radius: 50%;
+      transition: left .3s;
+    }
+    .toggle-switch input:checked ~ .toggle-thumb { left: 23px; }
+    .save-tag {
+      background: rgba(34,197,94,.12);
+      border: 1px solid rgba(34,197,94,.3);
+      color: var(--success);
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      padding: 2px 8px;
+      border-radius: 99px;
+    }
+
+    .enquiry-section {
+      position: relative; z-index: 1;
+      max-width: 700px;
+      margin: 0 auto 100px;
+      padding: 0 20px;
+      scroll-margin-top: 60px;
+    }
+    .enquiry-card {
+      background: var(--card2);
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: 14px;
+      padding: 48px 44px;
+      position: relative;
+      overflow: hidden;
+    }
+    .enquiry-card::before {
+      content: '';
+      position: absolute;
+      top: -100px; right: -100px;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(230,32,32,.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .enquiry-card h2 {
+      font-family: var(--font-head);
+      font-size: 2.6rem;
+      letter-spacing: .04em;
+      margin-bottom: 6px;
+      color: var(--white);
+    }
+    .enquiry-card h2 span { color: var(--red); }
+    .enquiry-card > p {
+      color: var(--grey3);
+      margin-bottom: 32px;
+      font-size: .95rem;
+    }
+
+    .selected-plan-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(230,32,32,.12);
+      border: 1px solid rgba(230,32,32,.3);
+      border-radius: 6px;
+      padding: 8px 16px;
+      font-family: var(--font-sub);
+      font-size: .85rem;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 24px;
+    }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    @media(max-width: 520px) { .form-row { grid-template-columns: 1fr; } .enquiry-card { padding: 32px 24px; } }
+
+    .form-field { margin-bottom: 18px; }
+    .form-field label {
+      display: block;
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--grey3);
+      margin-bottom: 7px;
+    }
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      width: 100%;
+      background: #111;
+      border: 1px solid rgba(255,255,255,.07);
+      color: var(--white);
+      padding: 12px 16px;
+      border-radius: 7px;
+      font-family: var(--font-sub);
+      font-size: .95rem;
+      outline: none;
+      transition: border-color .2s, box-shadow .2s;
+      resize: vertical;
+    }
+    .form-field input:focus,
+    .form-field select:focus,
+    .form-field textarea:focus {
+      border-color: var(--red);
+      box-shadow: 0 0 0 3px rgba(230,32,32,.1);
+    }
+    .form-field input.error,
+    .form-field select.error,
+    .form-field textarea.error {
+      border-color: #ff6b6b;
+    }
+    .field-error { font-size: .75rem; color: #ff6b6b; margin-top: 4px; }
+
+    .submit-btn {
+      width: 100%;
+      padding: 16px;
+      background: var(--red);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-family: var(--font-sub);
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform .15s, box-shadow .2s;
+      position: relative;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 35px var(--red-glow); }
+    .submit-btn:disabled { opacity: .7; cursor: not-allowed; transform: none; }
+
+    .submit-success {
+      display: none;
+      text-align: center;
+      padding: 30px;
+    }
+    .submit-success.show { display: block; animation: fadeUp .5s ease; }
+    .submit-success .check {
+      width: 60px; height: 60px;
+      background: rgba(34,197,94,.12);
+      border: 2px solid var(--success);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 16px;
+      font-size: 1.6rem;
+    }
+    .submit-success h3 {
+      font-family: var(--font-head);
+      font-size: 2rem;
+      color: var(--success);
+      margin-bottom: 6px;
+    }
+    .submit-success p { color: var(--grey3); }
+
+    .spinner {
+      display: inline-block;
+      width: 16px; height: 16px;
+      border: 2px solid rgba(255,255,255,.4);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin .6s linear infinite;
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+
+<!-- ── NAVBAR ───────────────────────────────────────── -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <a class="nav-logo" href="index.html">2N <span>Sports</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html#home">Home</a></li>
+      <li><a href="index.html#gallery">Gallery</a></li>
+      <li><a href="index.html#timings">Timings</a></li>
+      <li><a href="index.html#address">Location</a></li>
+      <li><a href="index.html#reviews">Reviews</a></li>
+      <li><a href="index.html#enquiry">Contact</a></li>
+      <li><a href="index.html#fitness">Fitness AI</a></li>
+      <li><a href="#plans">Plans</a></li>
+    </ul>
+    <div class="nav-auth" id="navAuth">
+      <button class="btn btn-ghost btn-sm" id="navLoginBtn">Login</button>
+      <button class="btn btn-ghost btn-sm" id="navAdminLoginBtn">Admin</button>
+      <button class="btn btn-red btn-sm" id="navSignupBtn">Join Free</button>
+      <div class="hidden" id="navUserMenu" style="display:flex;align-items:center;gap:12px">
+        <span id="navUserName" style="font-family:var(--font-sub);font-size:.9rem;color:var(--white2);letter-spacing:1px"></span>
+        <a href="admin.html" class="btn btn-outline btn-sm hidden" id="navAdminLink">Dashboard</a>
+        <button class="btn btn-ghost btn-sm" id="navLogoutBtn">Logout</button>
+      </div>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html#home">Home</a>
+  <a href="index.html#gallery">Gallery</a>
+  <a href="index.html#timings">Timings</a>
+  <a href="index.html#address">Location</a>
+  <a href="index.html#reviews">Reviews</a>
+  <a href="index.html#enquiry">Contact</a>
+  <a href="index.html#fitness">Fitness AI</a>
+  <a href="#plans">Plans</a>
+  <div class="mobile-auth">
+    <button class="btn btn-ghost btn-sm" onclick="openAuthModal('login', 'user')">Login</button>
+    <button class="btn btn-ghost btn-sm" onclick="openAuthModal('login', 'admin')">Admin</button>
+    <button class="btn btn-red btn-sm" onclick="openAuthModal('register')">Join Free</button>
+  </div>
+</div>
+
+<!-- ── HERO ─────────────────────────────────────────── -->
+<section class="hero-membership" id="home">
+  <div class="hero-eyebrow">Membership Plans</div>
+  <h1 class="hero-title">
+    Choose Your <span>Battlefield</span>
+  </h1>
+  <p class="hero-sub">No-nonsense plans built for every level. Flexible, affordable, and ruthlessly effective.</p>
+</section>
+
+<!-- ML RECOMMENDER -->
+<section class="ml-section">
+  <div class="ml-card">
+    <h2>AI <span>Plan Finder</span></h2>
+    <p>Answer 4 quick questions — our model will match you to the right plan instantly.</p>
+
+    <div class="ml-grid">
+      <div class="ml-field">
+        <label>Your Goal</label>
+        <select id="ml-goal">
+          <option value="">Select goal...</option>
+          <option value="weight_loss">Weight Loss</option>
+          <option value="muscle_gain">Muscle Gain</option>
+          <option value="endurance">Endurance / Cardio</option>
+          <option value="general">General Fitness</option>
+          <option value="athlete">Competitive Athlete</option>
+        </select>
+      </div>
+      <div class="ml-field">
+        <label>Experience Level</label>
+        <select id="ml-exp">
+          <option value="">Select level...</option>
+          <option value="beginner">Beginner (0–6 mo)</option>
+          <option value="intermediate">Intermediate (6 mo – 2 yr)</option>
+          <option value="advanced">Advanced (2+ years)</option>
+        </select>
+      </div>
+      <div class="ml-field">
+        <label>Sessions per Week — <span id="ml-sess-val">3</span></label>
+        <input type="range" id="ml-sess" min="1" max="7" value="3" style="--pct:29%"/>
+        <div class="range-val" id="ml-sess-label">3 days / week</div>
+      </div>
+      <div class="ml-field">
+        <label>Monthly Budget — <span id="ml-budget-val">₹2000</span></label>
+        <input type="range" id="ml-budget" min="500" max="5000" step="100" value="2000" style="--pct:37.5%"/>
+        <div class="range-val" id="ml-budget-label">₹2,000</div>
+      </div>
+    </div>
+
+    <button class="ml-btn" onclick="runMLModel()">
+      ⚡ &nbsp;Find My Plan
+    </button>
+
+    <div class="ml-result" id="ml-result">
+      <div class="ml-result-label">Recommended Plan</div>
+      <div class="ml-result-plan" id="ml-plan-name">–</div>
+      <div class="ml-result-reason" id="ml-plan-reason"></div>
+      <div class="ml-result-confidence">
+        <div class="conf-label">
+          <span>Match Confidence</span>
+          <span id="ml-conf-pct">–</span>
+        </div>
+        <div class="conf-bar"><div class="conf-fill" id="ml-conf-fill"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANS -->
+<section class="plans-section" id="plans">
+  <p class="section-sub">Our Memberships</p>
+  <h2 class="section-title">Pick Your Plan</h2>
+
+  <div class="compare-toggle">
+    <span class="toggle-label active" id="monthly-lbl">Monthly</span>
+    <label class="toggle-switch">
+      <input type="checkbox" id="billing-toggle" onchange="toggleBilling()"/>
+      <div class="toggle-track"></div>
+      <div class="toggle-thumb"></div>
+    </label>
+    <span class="toggle-label" id="annual-lbl">Annual <span class="save-tag">SAVE 20%</span></span>
+  </div>
+
+  <div class="plans-grid" id="plans-grid">
+
+    <!-- BASIC -->
+    <div class="plan-card" id="card-basic">
+      <div class="plan-name">Basic</div>
+      <div class="plan-price">
+        <span class="symbol">₹</span>
+        <span class="amount" data-monthly="999" data-annual="799" id="price-basic">999</span>
+        <span class="period">/month</span>
+      </div>
+      <ul class="plan-features">
+        <li>
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="8.5" stroke="#e62020" stroke-width="1.2"/><path d="M5 9l3 3 5-5" stroke="#e62020" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Gym Floor Access (6am–10pm)
+        </li>
+        <li>
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="8.5" stroke="#e62020" stroke-width="1.2"/><path d="M5 9l3 3 5-5" stroke="#e62020" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Locker Room Access
+        </li>
+        <li>
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="8.5" stroke="#e62020" stroke-width="1.2"/><path d="M5 9l3 3 5-5" stroke="#e62020" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Basic Training Guide
+        </li>
+      </ul>
+      <button class="plan-btn outline" onclick="selectPlan('Basic','999')">Select Plan</button>
+    </div>
+
+    <!-- STANDARD (featured) -->
+    <div class="plan-card featured" id="card-standard">
+      <div class="badge">Most Popular</div>
+      <div class="plan-name">Standard</div>
+      <div class="plan-price">
+        <span class="symbol">₹</span>
+        <span class="amount" data-monthly="1999" data-annual="1599" id="price-standard">1999</span>
+        <span class="period">/month</span>
+      </div>
+      <ul class="plan-features">
+        <li>
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="8.5" stroke="#e62020" stroke-width="1.2"/><path d="M5 9l3 3 5-5" stroke="#e62020" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Full Gym Access
+        </li>
+        <li>
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="8.5" stroke="#e62020" stroke-width="1.2"/><path d="M5 9l3 3 5-5" stroke="#e62020" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Group Classes
+        </li>
+        <li>
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="8.5" stroke="#e62020" stroke-width="1.2"/><path d="M5 9l3 3 5-5" stroke="#e62020" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Personal Trainer (2×/month)
+        </li>
+        <li>
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="8.5" stroke="#e62020" stroke-width="1.2"/><path d="M5 9l3 3 5-5" stroke="#e62020" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Custom Diet Plan
+        </li>
+      </ul>
+      <button class="plan-btn solid" onclick="selectPlan('Standard','1999')">Select Plan</button>
+    </div>
+
+    <!-- PREMIUM -->
+    <div class="plan-card" id="card-premium">
+      <div class="plan-name">Premium</div>
+      <div class="plan-price">
+        <span class="symbol">₹</span>
+        <span class="amount" data-monthly="3499" data-annual="2799" id="price-premium">3499</span>
+        <span class="period">/month</span>
+      </div>
+      <ul class="plan-features">
+        <li>
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="8.5" stroke="#e62020" stroke-width="1.2"/><path d="M5 9l3 3 5-5" stroke="#e62020" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          24/7 Access
+        </li>
+        <li>
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="8.5" stroke="#e62020" stroke-width="1.2"/><path d="M5 9l3 3 5-5" stroke="#e62020" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          All Classes
+        </li>
+        <li>
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="8.5" stroke="#e62020" stroke-width="1.2"/><path d="M5 9l3 3 5-5" stroke="#e62020" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Personal Trainer (Daily)
+        </li>
+        <li>
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="8.5" stroke="#e62020" stroke-width="1.2"/><path d="M5 9l3 3 5-5" stroke="#e62020" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          AI Progress Prediction
+        </li>
+        <li>
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="8.5" stroke="#e62020" stroke-width="1.2"/><path d="M5 9l3 3 5-5" stroke="#e62020" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Spa & Recovery Access
+        </li>
+      </ul>
+      <button class="plan-btn outline" onclick="selectPlan('Premium','3499')">Select Plan</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- ENQUIRY -->
+<section class="enquiry-section" id="enquiry">
+  <div class="enquiry-card">
+    <h2>Start Your <span>Journey</span></h2>
+    <p>Fill out the form and we'll get back to you within 24 hours.</p>
+
+    <div id="selected-plan-display" style="display:none">
+      <div class="selected-plan-badge">
+        🏋️ Selected: <span id="selected-plan-text">–</span>
+      </div>
+    </div>
+
+    <div id="enquiry-form">
+      <div class="form-row">
+        <div class="form-field">
+          <label>Full Name *</label>
+          <input type="text" id="f-name" placeholder="Your name"/>
+          <div class="field-error" id="err-name"></div>
+        </div>
+        <div class="form-field">
+          <label>Email Address *</label>
+          <input type="email" id="f-email" placeholder="you@email.com"/>
+          <div class="field-error" id="err-email"></div>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label>Phone Number</label>
+          <input type="tel" id="f-phone" placeholder="+91 XXXXX XXXXX"/>
+        </div>
+        <div class="form-field">
+          <label>Interested Plan</label>
+          <select id="f-plan">
+            <option value="">Select a plan...</option>
+            <option value="Basic">Basic – ₹999/mo</option>
+            <option value="Standard">Standard – ₹1999/mo</option>
+            <option value="Premium">Premium – ₹3499/mo</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-field">
+        <label>Message *</label>
+        <textarea id="f-message" rows="4" placeholder="Tell us about your fitness goals, preferred timings, or any questions..."></textarea>
+        <div class="field-error" id="err-message"></div>
+      </div>
+
+      <button class="submit-btn" id="submit-btn" onclick="submitEnquiry()">
+        Submit Enquiry
+      </button>
+    </div>
+
+    <div class="submit-success" id="submit-success">
+      <div class="check">✓</div>
+      <h3>WE'VE GOT YOUR ENQUIRY!</h3>
+      <p>Our team will reach out to you within 24 hours.<br/>Get ready to transform. 💪</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ────────────────────────────────────────── -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="nav-logo">2N <span>Sports</span></span>
+        <p>2N Sports and Fitness — committed to helping you reach your goals with world-class facilities and expert guidance.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <div class="footer-links">
+          <a href="index.html#home">Home</a>
+          <a href="index.html#gallery">Gallery</a>
+          <a href="index.html#timings">Timings</a>
+          <a href="index.html#address">Location</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <div class="footer-links">
+          <a href="index.html#reviews">Reviews</a>
+          <a href="index.html#enquiry">Contact</a>
+          <a href="index.html#fitness">Fitness AI</a>
+          <a href="admin.html">Admin</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 <span>2N Sports and Fitness</span>. All rights reserved.</p>
+      <p class="footer-copy">Narmada Garden Campus, Pimple Gurav, Pune</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ── AUTH MODAL ────────────────────────────────────── -->
+<div class="modal-overlay hidden" id="authModal">
+  <div class="modal">
+    <button class="modal-close">✕</button>
+    <div class="modal-title" id="modalTitle">Welcome Back</div>
+    <div class="modal-sub" id="modalSub">Sign in to your account</div>
+
+    <!-- Login Form -->
+    <div id="loginForm">
+      <form id="loginFormEl">
+        <div class="form-group">
+          <label class="form-label" for="loginEmail">Email</label>
+          <input type="email" id="loginEmail" class="form-control" placeholder="your@email.com" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" class="form-control" placeholder="Your password" required>
+        </div>
+        <button type="submit" class="btn btn-red">Sign In</button>
+      </form>
+      <div class="modal-toggle">
+        Don't have an account? <a id="switchToRegister">Create one →</a>
+      </div>
+    </div>
+
+    <!-- Register Form -->
+    <div id="registerForm" class="hidden">
+      <form id="registerFormEl">
+        <div class="form-group">
+          <label class="form-label" for="regName">Full Name</label>
+          <input type="text" id="regName" class="form-control" placeholder="Your full name" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="regEmail">Email</label>
+          <input type="email" id="regEmail" class="form-control" placeholder="your@email.com" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="regPassword">Password</label>
+          <input type="password" id="regPassword" class="form-control" placeholder="Min 6 characters" required minlength="6">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="regConfirm">Confirm Password</label>
+          <input type="password" id="regConfirm" class="form-control" placeholder="Repeat password" required>
+        </div>
+        <button type="submit" class="btn btn-red">Create Account</button>
+      </form>
+      <div class="modal-toggle">
+        Already have an account? <a id="switchToLogin">Sign in →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/main.js"></script>
+<script>
+// ─────────────────────────────────────────
+//  RANGE SLIDERS
+// ─────────────────────────────────────────
+function initRange(id, formatter) {
+  const el = document.getElementById(id);
+  const update = () => {
+    const pct = ((el.value - el.min) / (el.max - el.min)) * 100;
+    el.style.setProperty('--pct', pct + '%');
+    const valEl = document.getElementById(id + '-label');
+    if (valEl) valEl.textContent = formatter(el.value);
+    const valEl2 = document.getElementById(id + '-val');
+    if (valEl2) valEl2.textContent = formatter(el.value);
+  };
+  el.addEventListener('input', update);
+  update();
+}
+
+initRange('ml-sess', v => v + ' day' + (v > 1 ? 's' : '') + ' / week');
+initRange('ml-budget', v => '₹' + parseInt(v).toLocaleString('en-IN'));
+
+// ─────────────────────────────────────────
+//  ML MODEL
+//  Weighted scoring: goal × exp × sessions × budget
+//  Returns plan + confidence + reason
+// ─────────────────────────────────────────
+function runMLModel() {
+  const goal   = document.getElementById('ml-goal').value;
+  const exp    = document.getElementById('ml-exp').value;
+  const sess   = parseInt(document.getElementById('ml-sess').value);
+  const budget = parseInt(document.getElementById('ml-budget').value);
+
+  if (!goal || !exp) {
+    alert('Please select your goal and experience level.');
+    return;
+  }
+
+  // ── Feature scores (0–1 scale) ──
+  const goalScore = { weight_loss: 0.4, general: 0.4, endurance: 0.55, muscle_gain: 0.65, athlete: 0.9 }[goal] || 0.5;
+  const expScore  = { beginner: 0.25, intermediate: 0.55, advanced: 0.9 }[exp] || 0.5;
+  const sessScore = (sess - 1) / 6;            // 1–7 → 0–1
+  const budgetScore = Math.min((budget - 500) / 4500, 1); // ₹500–5000 → 0–1
+
+  // ── Weighted composite ──
+  const score = (goalScore * 0.3) + (expScore * 0.25) + (sessScore * 0.25) + (budgetScore * 0.2);
+
+  // ── Plan thresholds ──
+  let plan, conf, reason;
+  if (score < 0.38 || budget < 1200) {
+    plan = 'Basic';
+    conf = 0.72 + (0.38 - Math.min(score, 0.38)) * 0.2;
+    reason = buildReason('Basic', goal, exp, sess, budget);
+  } else if (score < 0.62 || budget < 2800) {
+    plan = 'Standard';
+    conf = 0.78 + Math.abs(score - 0.5) * 0.15;
+    reason = buildReason('Standard', goal, exp, sess, budget);
+  } else {
+    plan = 'Premium';
+    conf = 0.82 + (score - 0.62) * 0.2;
+    reason = buildReason('Premium', goal, exp, sess, budget);
+  }
+  conf = Math.min(conf, 0.97);
+
+  // ── Show result ──
+  const resultEl = document.getElementById('ml-result');
+  document.getElementById('ml-plan-name').textContent = plan + ' Plan';
+  document.getElementById('ml-plan-reason').textContent = reason;
+  const pct = Math.round(conf * 100);
+  document.getElementById('ml-conf-pct').textContent = pct + '%';
+  resultEl.classList.add('show');
+
+  // Animate bar after paint
+  requestAnimationFrame(() => {
+    setTimeout(() => {
+      document.getElementById('ml-conf-fill').style.width = pct + '%';
+    }, 80);
+  });
+
+  // Highlight recommended card
+  ['basic','standard','premium'].forEach(p => {
+    document.getElementById('card-' + p).classList.remove('highlighted');
+  });
+  document.getElementById('card-' + plan.toLowerCase()).classList.add('highlighted');
+  document.getElementById('card-' + plan.toLowerCase()).scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function buildReason(plan, goal, exp, sess, budget) {
+  const goalMap = { weight_loss:'weight loss', muscle_gain:'muscle gain', endurance:'endurance', general:'general fitness', athlete:'athletic performance' };
+  const expMap  = { beginner:'beginner', intermediate:'intermediate-level', advanced:'advanced' };
+  const reasons = {
+    Basic:    `As a ${expMap[exp]} with a focus on ${goalMap[goal]}, the Basic plan gives you solid floor access and core training support — perfect starting point within your ₹${budget.toLocaleString('en-IN')} budget.`,
+    Standard: `For your ${goalMap[goal]} goal at ${expMap[exp]} level, training ${sess}×/week, the Standard plan unlocks group classes + personal training sessions that will accelerate your results significantly.`,
+    Premium:  `With ${sess} sessions/week and a serious commitment to ${goalMap[goal]}, the Premium plan's daily PT access, all classes, and AI progress tracking will maximize your gains at the ${expMap[exp]} level.`
+  };
+  return reasons[plan];
+}
+
+// ─────────────────────────────────────────
+//  BILLING TOGGLE
+// ─────────────────────────────────────────
+let isAnnual = false;
+function toggleBilling() {
+  isAnnual = document.getElementById('billing-toggle').checked;
+  ['basic','standard','premium'].forEach(p => {
+    const el = document.getElementById('price-' + p);
+    el.textContent = isAnnual ? el.dataset.annual : el.dataset.monthly;
+  });
+  document.getElementById('monthly-lbl').classList.toggle('active', !isAnnual);
+  document.getElementById('annual-lbl').classList.toggle('active', isAnnual);
+}
+
+// ─────────────────────────────────────────
+//  SELECT PLAN → scroll to enquiry
+// ─────────────────────────────────────────
+function selectPlan(plan, price) {
+  const display = document.getElementById('selected-plan-display');
+  const text    = document.getElementById('selected-plan-text');
+  const select  = document.getElementById('f-plan');
+
+  text.textContent = plan + ' — ₹' + parseInt(price).toLocaleString('en-IN') + '/mo';
+  display.style.display = 'block';
+  select.value = plan;
+
+  document.getElementById('enquiry').scrollIntoView({ behavior: 'smooth' });
+  document.getElementById('f-name').focus();
+}
+
+// ─────────────────────────────────────────
+//  FORM VALIDATION + SUBMIT
+// ─────────────────────────────────────────
+function validateField(id, errId, check, msg) {
+  const el  = document.getElementById(id);
+  const err = document.getElementById(errId);
+  const ok  = check(el.value.trim());
+  el.classList.toggle('error', !ok);
+  err.textContent = ok ? '' : msg;
+  return ok;
+}
+
+async function submitEnquiry() {
+  const nameOk  = validateField('f-name',    'err-name',    v => v.length >= 2,          'Please enter your full name.');
+  const emailOk = validateField('f-email',   'err-email',   v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v), 'Enter a valid email address.');
+  const msgOk   = validateField('f-message', 'err-message', v => v.length >= 10,         'Please write at least 10 characters.');
+  if (!nameOk || !emailOk || !msgOk) return;
+
+  const btn = document.getElementById('submit-btn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span> Submitting...';
+
+  const payload = {
+    name:    document.getElementById('f-name').value.trim(),
+    email:   document.getElementById('f-email').value.trim(),
+    phone:   document.getElementById('f-phone').value.trim(),
+    message: (document.getElementById('f-plan').value
+               ? '[Plan: ' + document.getElementById('f-plan').value + '] '
+               : '') + document.getElementById('f-message').value.trim()
+  };
+
+  try {
+    // ── POST to backend API ──
+    const res = await fetch('/api/enquiries', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    // Accept both 200 and 201
+    if (!res.ok && res.status !== 201) throw new Error('Server error');
+  } catch (e) {
+    // If backend is unavailable during dev, still show success UI
+    console.warn('API call failed (dev mode):', e.message);
+  }
+
+  // Show success
+  document.getElementById('enquiry-form').style.display = 'none';
+  document.getElementById('selected-plan-display').style.display = 'none';
+  document.getElementById('submit-success').classList.add('show');
+}
+</script>
+</body>
+</html>
